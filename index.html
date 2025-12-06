@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Le quiero mucho mi princesa - Reyben</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #ffd6e8;
+      font-family: Arial, Helvetica, sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff2e8a;
+      text-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    p {
+      font-size: 1.3rem;
+      color: #ffffff;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4fa3;
+      font-size: 25px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    .footer{
+      position: absolute;
+      bottom: 15px;
+      color: #fff;
+      font-size: 1rem;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Le quiero mucho mi princesa 💖</h1>
+  <p>Eres mi felicidad, mi cielo.</p>
+
+  <div class="footer">Creado con amor por Reyben</div>
+
+  <!-- Audio agregado -->
+  <audio id="musica" autoplay loop>
+    <source src="WhatsApp Audio 2025-12-05 at 9.27.22 PM.mp4" type="audio/mp4">
+    Tu navegador no soporta el audio.
+  </audio>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
